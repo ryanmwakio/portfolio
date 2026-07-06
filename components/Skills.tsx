@@ -7,47 +7,39 @@ import {
   Cloud, 
   Container, 
   Network,
-  Layers,
-  Cpu,
-  Globe
+  Layers
 } from 'lucide-react';
 
 const skillCategories = [
   {
     title: 'Frontend',
     icon: Code,
-    skills: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript'],
-    color: 'text-blue-400'
+    skills: ['React', 'Next.js', 'Vue', 'Nuxt', 'TypeScript']
   },
   {
     title: 'Backend',
     icon: Database,
-    skills: ['C#', '.Net', 'Laravel', 'PHP', 'Node.js', 'Nest.js', 'API Development'],
-    color: 'text-purple-400'
+    skills: ['Node.js', 'Laravel', 'PHP', 'API Development']
   },
   {
     title: 'Data & APIs',
     icon: Network,
-    skills: ['GraphQL', 'REST APIs', 'System Design'],
-    color: 'text-green-400'
+    skills: ['GraphQL', 'REST APIs', 'System Design']
   },
   {
     title: 'DevOps',
     icon: Container,
-    skills: ['Docker', 'Kubernetes', 'GCP', 'CI/CD'],
-    color: 'text-orange-400'
+    skills: ['Docker', 'Kubernetes', 'GCP', 'CI/CD']
   },
   {
     title: 'Architecture',
     icon: Layers,
-    skills: ['System Development', 'System Design', 'Microservices', 'Multi Tenancy'],
-    color: 'text-pink-400'
+    skills: ['System Development', 'System Design', 'Microservices', 'Multi Tenancy']
   },
   {
     title: 'Cloud',
     icon: Cloud,
-    skills: ['GCP', 'Cloud Architecture', 'Infrastructure'],
-    color: 'text-cyan-400'
+    skills: ['GCP', 'Cloud Architecture', 'Infrastructure']
   }
 ];
 
@@ -62,10 +54,10 @@ export default function Skills() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-4 tracking-tight">
             Skills & Expertise
           </h2>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             A comprehensive toolkit for building modern, scalable applications
           </p>
         </motion.div>
@@ -80,17 +72,17 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="glass-card p-5 sm:p-6 rounded-xl sm:rounded-2xl backdrop-blur-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300"
+                className="glass-card p-5 sm:p-6 rounded-xl sm:rounded-2xl"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <Icon className={`w-6 h-6 ${category.color}`} />
-                  <h3 className="text-xl font-semibold text-white">{category.title}</h3>
+                  <Icon className="w-6 h-6 text-foreground" />
+                  <h3 className="text-xl font-semibold text-foreground">{category.title}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-3 py-1 text-sm rounded-full bg-white/5 border border-white/10 text-white/80"
+                      className="px-3 py-1 text-sm rounded-full bg-white/60 border border-border text-foreground/80"
                     >
                       {skill}
                     </span>

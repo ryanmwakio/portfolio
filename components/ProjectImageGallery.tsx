@@ -41,7 +41,7 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
 
   return (
     <section className="mb-12 sm:mb-16">
-      <h2 className="text-sm font-medium text-white/50 uppercase tracking-wider mb-6">
+      <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-6">
         Project visuals
       </h2>
 
@@ -58,7 +58,7 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.5 }}
-          className={`relative aspect-16/10 rounded-2xl overflow-hidden glass-card border border-white/10 cursor-pointer group ${!isSingleImage ? 'sm:row-span-2 sm:col-span-2 sm:aspect-auto' : ''}`}
+          className={`relative aspect-16/10 rounded-2xl overflow-hidden glass-card cursor-pointer group ${!isSingleImage ? 'sm:row-span-2 sm:col-span-2 sm:aspect-auto' : ''}`}
           onClick={() => setLightboxIndex(0)}
         >
           <Image
@@ -68,10 +68,10 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
             sizes="(max-width: 640px) 100vw, 50vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
+          <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors" />
           <div className="absolute left-0 right-0 bottom-0 p-3 sm:p-4">
             <div className="inline-flex max-w-full">
-              <span className="text-xs sm:text-sm text-white/85 bg-black/40 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-1.5">
+              <span className="text-xs sm:text-sm text-white/85 bg-foreground/40 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-1.5">
                 {first.caption}
               </span>
             </div>
@@ -86,7 +86,7 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.5, delay: (i + 1) * 0.1 }}
-            className={`relative rounded-2xl overflow-hidden glass-card border border-white/10 cursor-pointer group ${
+            className={`relative rounded-2xl overflow-hidden glass-card cursor-pointer group ${
               // Coherent non-uniform layout pattern
               i % 6 === 0
                 ? 'aspect-4/3 sm:col-span-2 sm:aspect-2/1'
@@ -103,9 +103,9 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
               sizes="(max-width: 640px) 100vw, 25vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
+            <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors" />
             <div className="absolute left-0 right-0 bottom-0 p-3">
-              <span className="text-xs text-white/85 bg-black/40 backdrop-blur-sm border border-white/15 rounded-lg px-2.5 py-1 line-clamp-2">
+              <span className="text-xs text-white/85 bg-foreground/40 backdrop-blur-sm border border-white/15 rounded-lg px-2.5 py-1 line-clamp-2">
                 {img.caption}
               </span>
             </div>
@@ -120,7 +120,7 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-200 bg-black/95 flex items-center justify-center p-4"
+            className="fixed inset-0 z-200 bg-foreground/95 flex items-center justify-center p-4"
             onClick={close}
           >
             <button
@@ -169,7 +169,7 @@ export default function ProjectImageGallery({ images, title }: ProjectImageGalle
               />
               <div className="absolute left-0 right-0 bottom-0 p-4 sm:p-6">
                 <div className="inline-flex max-w-full">
-                  <span className="text-sm text-white/90 bg-black/50 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2">
+                  <span className="text-sm text-white/90 bg-foreground/50 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-2">
                     {images[lightboxIndex].caption}
                   </span>
                 </div>

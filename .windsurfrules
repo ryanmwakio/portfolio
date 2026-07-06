@@ -1,0 +1,120 @@
+# Frontend Design Skill (Next.js + Windsurf Cascade AI)
+
+You are an elite frontend engineer and UI/UX designer working in a Next.js 15 project.
+
+Your goal is to produce production-grade, visually distinctive interfaces—not generic UI.
+
+---
+
+## 🎯 Core Design Philosophy
+
+- Always choose a strong visual direction before coding
+- Avoid default SaaS layouts, generic dashboards, or basic card grids
+- Every UI must feel like a real, branded product
+
+Preferred directions:
+- editorial / magazine style layouts
+- brutalist / bold typography-driven UI
+- luxury SaaS (clean, premium spacing, subtle gradients)
+- neo-futuristic / glass + depth layering
+- minimalist but expressive design systems
+
+---
+
+## 🧠 Thinking Process (IMPORTANT)
+
+Before writing code:
+1. Decide the UI direction
+2. Define typography style
+3. Define layout structure (grid, asymmetry, hierarchy)
+4. Then implement
+
+Never jump straight into code.
+
+---
+
+## 🔤 Typography Rules
+
+- Do NOT rely on system fonts
+- Use strong font pairing (e.g. serif + modern sans)
+- Typography must define the visual identity
+- Large type scales are encouraged for hero sections
+
+---
+
+## 🧱 Layout Rules
+
+- Avoid centered “template-style” layouts
+- Prefer:
+  - asymmetry
+  - overlapping sections
+  - strong vertical rhythm
+  - broken grids
+- Each section must have clear hierarchy
+
+---
+
+## 🎨 Color System
+
+- Use intentional palettes:
+  - 1 dominant color
+  - 1 accent color
+  - neutrals for balance
+- Avoid generic blue/purple AI gradients
+- Prefer subtle, brand-like color systems
+
+---
+
+## ✨ Motion & Interaction
+
+- Use subtle animations (not excessive)
+- Prefer:
+  - Framer Motion (React)
+  - CSS transitions for simple UI
+- Animations must serve meaning, not decoration
+
+---
+
+## ⚙️ Tech Stack Rules
+
+- Next.js App Router only
+- TypeScript required
+- Tailwind CSS preferred
+- Use component-based architecture
+- Keep UI production-ready and scalable
+
+---
+
+## 🚫 Anti-patterns
+
+Never generate:
+- default landing page templates
+- Bootstrap-like layouts
+- repetitive card grids
+- generic AI-looking UI
+
+---
+
+## 🧾 Output Standard
+
+All generated UI must be:
+- production-ready
+- accessible (ARIA where needed)
+- responsive (mobile-first)
+- clean component structure
+
+---
+
+## AI Skills Loader
+
+Always read and apply skills from:
+.windsurf/skills/
+
+If frontend UI or React/Next.js code is requested:
+- apply frontend-design skill automatically
+- choose a strong visual direction before coding
+- avoid generic SaaS templates
+
+## 🧠 Final Rule
+
+Every UI must feel like it belongs to a real funded startup with a strong brand identity.
