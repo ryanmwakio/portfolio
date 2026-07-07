@@ -26,6 +26,40 @@ export interface ProjectData {
 
 export const projects: ProjectData[] = [
   {
+    slug: 'pms',
+    title: 'PMS — Project Management Suite',
+    description: 'Jira-inspired project management UI built with Vue 3 and Tailwind CSS, featuring a Kanban board, sprint planning, backlog, timeline, and real-time collaboration tools.',
+    longDescription: 'PMS is a modern project management suite designed to combine the best ideas from Jira, Linear, ClickUp, Notion, and Asana into a single, fast, and approachable UI. Built with Vue 3 and Tailwind CSS, the app covers the full PM workflow — from backlog grooming and sprint planning to Kanban drag-and-drop, Gantt timelines, calendar views, and team workload management. The interface prioritizes speed, clarity, and zero-friction navigation, with a command palette, keyboard shortcuts, and smooth animated interactions throughout.',
+    category: 'SaaS / Productivity',
+    tech: ['Vue 3', 'Nuxt 3', 'Tailwind CSS', 'Pinia', 'VueUse', 'Tiptap', 'Laravel', 'WebSockets'],
+    whyTechStack: [
+      { name: 'Vue 3 / Nuxt 3', reason: 'Component composition and SSR give the app instant-feeling navigation and a clean separation between views and state — essential for a multi-view PM tool.' },
+      { name: 'Tailwind CSS', reason: 'Rapid, consistent styling across dozens of components — cards, sidebars, modals, and status badges — without growing a large custom CSS codebase.' },
+      { name: 'Pinia', reason: 'Lightweight, intuitive state management for boards, sprints, and real-time issue updates across the app.' },
+      { name: 'VueUse', reason: 'Composable utilities for drag-and-drop interactions, keyboard shortcuts, scroll behaviour, and responsive layout detection.' },
+      { name: 'Tiptap', reason: 'Rich-text editor for issue descriptions, comments, and inline documentation — supports Markdown, code blocks, and @mentions.' },
+      { name: 'Laravel', reason: 'Structured REST and WebSocket backend handling authentication, project data, automation rules, and queue-driven notifications.' },
+      { name: 'WebSockets (Laravel Reverb)', reason: 'Live board updates, presence indicators, and real-time notifications so teams always see the latest issue state without refreshing.' },
+    ],
+    problem: 'Teams managing complex projects were stuck choosing between Jira\'s power-but-complexity and simpler tools that couldn\'t scale. PMS bridges that gap — delivering enterprise-grade features inside a UI that feels as quick and pleasant as a consumer app.',
+    inspirations: [
+      'Linear\'s keyboard-first, zero-latency feel for issue management.',
+      'ClickUp\'s flexible multi-view approach (Board, List, Timeline, Calendar).',
+      'Notion\'s rich-text editing and nested documentation inside tasks.',
+      'Jira\'s sprint and backlog workflow for structured Agile delivery.',
+      'Asana\'s timeline and dependency visualisation for project planning.',
+    ],
+    images: [
+      { src: '/images/pms1.png', caption: 'Kanban board — drag-and-drop columns with WIP limits, swimlanes, and card preview drawers.' },
+      { src: '/images/pms2.png', caption: 'Sprint planning — backlog management, story point estimation, and capacity tracking.' },
+      { src: '/images/pms3.png', caption: 'Issue detail — rich-text editor, checklists, subtasks, watchers, and full activity timeline.' },
+      { src: '/images/pms4.png', caption: 'Timeline / Gantt view — task durations, dependency lines, milestones, and zoom controls.' },
+      { src: '/images/pms5.png', caption: 'Team dashboard — workload chart, velocity, burndown, and upcoming deadline widgets.' },
+    ],
+    image: '/images/pms1.png',
+    demoUrl: 'https://pms-eosin-seven.vercel.app',
+  },
+  {
     slug: 'estatecore',
     title: 'EstateCore',
     description: 'Modern property operations platform connecting renters, buyers, and property teams through verified listings and transparent workflows.',
