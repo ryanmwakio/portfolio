@@ -26,6 +26,38 @@ export interface ProjectData {
 
 export const projects: ProjectData[] = [
   {
+    slug: 'estatecore',
+    title: 'EstateCore',
+    description: 'Modern property operations platform connecting renters, buyers, and property teams through verified listings and transparent workflows.',
+    longDescription: 'EstateCore is a modern property operations platform designed to make real estate workflows feel clear and human. It helps renters discover listings, buyers evaluate opportunities, and property teams manage operations with trusted data and streamlined collaboration.',
+    category: 'SaaS / Real Estate',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+    whyTechStack: [
+      { name: 'Next.js', reason: 'Fast, modern frontend with server-side rendering and a strong developer experience for a polished marketing site and product experience.' },
+      { name: 'TypeScript', reason: 'Safer application logic for complex listing and workflow data across the platform.' },
+      { name: 'Tailwind CSS', reason: 'Rapid UI development for a calm, modern experience across desktop and mobile.' },
+      { name: 'Node.js', reason: 'Reliable API layer for property operations, listings, and workflow automation.' },
+      { name: 'PostgreSQL', reason: 'Structured data storage for listings, users, workspaces, and property relationships.' },
+    ],
+    problem: 'Property teams and buyers needed a more trustworthy and scalable way to discover properties, manage workflows, and coordinate operations without relying on fragmented tools or confusing processes.',
+    inspirations: [
+      'Modern real estate portals for discovery and trust.',
+      'SaaS dashboards that prioritize clarity and speed.',
+      'Property operations workflows that need a calm, scalable experience.',
+    ],
+    images: [
+      { src: '/images/estatecore1.png', caption: 'Hero experience — modern property journey and clear messaging.' },
+      { src: '/images/estatecore2.png', caption: 'Property discovery — listings presented with clarity and trust.' },
+      { src: '/images/estatecore3.png', caption: 'Operations workflow — tools for teams managing listings and portfolios.' },
+      { src: '/images/estatecore4.png', caption: 'Multi-workspace experience — tailored views for different teams.' },
+      { src: '/images/estatecore5.png', caption: 'Booking and leasing flow — simplified processes for users.' },
+      { src: '/images/estatecore6.png', caption: 'Growth and onboarding — scalable experience for expanding teams.' },
+      { src: '/images/estatecore7.png', caption: 'Platform overview — a unified property operations experience.' },
+    ],
+    image: '/images/estatecore1.png',
+    demoUrl: 'https://estatecore-one.vercel.app/',
+  },
+  {
     slug: 'modern-web-application',
     title: 'Event Ticketing System',
     description: 'Modern web application built with Next.js, Nest.js, and GraphQL.',
