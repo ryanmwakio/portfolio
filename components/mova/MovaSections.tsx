@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { MovaLogo } from "./Frames";
+import FlagshipTag from "./FlagshipTag";
 import { allMobile, mova, MOVA_CORAL, surfaces } from "@/lib/mova";
 
 const E = [0.22, 1, 0.36, 1] as const;
@@ -22,16 +23,9 @@ export function MovaHero() {
         style={{ background: `radial-gradient(circle, ${MOVA_CORAL}22, transparent 65%)` }}
       />
       <motion.div style={{ y, opacity: o }} className="relative mx-auto max-w-[1400px]">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.3em]"
-        >
-          <span className="rounded-full px-3 py-1 text-white" style={{ background: MOVA_CORAL }}>
-            ★ Flagship
-          </span>
-          <span className="text-ash">008 / Event ticketing platform</span>
-        </motion.p>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+          <FlagshipTag index="008" />
+        </motion.div>
         <motion.div
           initial={{ opacity: 0, scale: 0.92, filter: "blur(16px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import MovaFilm from "./MovaFilm";
+import FlagshipTag from "./FlagshipTag";
 import { MovaLogo } from "./Frames";
 import { mova, MOVA_CORAL } from "@/lib/mova";
 
@@ -23,12 +24,7 @@ export default function Flagship() {
 
         <div className="relative flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.3em]">
-              <span className="rounded-full px-3 py-1 text-white" style={{ background: MOVA_CORAL }}>
-                ★ Flagship
-              </span>
-              <span className="text-ash">Event ticketing platform</span>
-            </p>
+            <FlagshipTag />
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
