@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MovaLogo } from "./Frames";
 import { film, mova, MOVA_CORAL } from "@/lib/mova";
+import { cues, setMuted, unlockAudio } from "@/lib/sfx";
 
 const E = [0.22, 1, 0.36, 1] as const;
 
@@ -360,6 +361,7 @@ export default function MovaFilm({ className = "" }: { className?: string }) {
   const [elapsed, setElapsed] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [run, setRun] = useState(0);
+  const [sound, setSound] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -407,6 +409,29 @@ export default function MovaFilm({ className = "" }: { className?: string }) {
   }, []);
 
   const scene = scenes[idx];
+
+  // sound: schedule this scene's cues (skipping any already passed if we resumed mid-scene)
+  useEffect(() => {
+    if (!playing || !sound) return;
+    const offset = elapsedRef.current;
+    const timers = (cues[scenes[idx].id] ?? [])
+      .filter(([at]) => at >= offset)
+      .map(([at, fx]) => window.setTimeout(fx, at - offset));
+    return () => timers.forEach(clearTimeout);
+  }, [idx, run, playing, sound]);
+
+  const toggleSound = async () => {
+    if (sound) {
+      setMuted(true);
+      setSound(false);
+      return;
+    }
+    const ok = await unlockAudio();
+    if (!ok) return;
+    setMuted(false);
+    setSound(true);
+    if (userPaused) setUserPaused(false);
+  };
 
   return (
     <div
@@ -460,6 +485,18 @@ export default function MovaFilm({ className = "" }: { className?: string }) {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={toggleSound}
+            aria-pressed={sound}
+            aria-label={sound ? "Mute sound effects" : "Turn on sound effects"}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium backdrop-blur transition-colors ${
+              sound ? "bg-white text-black" : "bg-white/10 text-white/80 hover:bg-white/20"
+            }`}
+          >
+            <SoundIcon on={sound} />
+            {sound ? "Sound on" : "Sound"}
+          </button>
+          <button
+            type="button"
             onClick={() => jump(0)}
             className="rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white/80 backdrop-blur hover:bg-white/20"
           >
@@ -477,5 +514,21 @@ export default function MovaFilm({ className = "" }: { className?: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none" />
+      {on ? (
+        <>
+          <motion.path d="M15.5 8.5a5 5 0 0 1 0 7" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.2, repeat: Infinity }} />
+          <motion.path d="M18.5 5.5a9 9 0 0 1 0 13" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.2, repeat: Infinity, delay: 0.2 }} />
+        </>
+      ) : (
+        <path d="m16 9 5 6M21 9l-5 6" />
+      )}
+    </svg>
   );
 }

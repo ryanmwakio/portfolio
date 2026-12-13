@@ -22,7 +22,7 @@ export default function MovaPage() {
         <MovaFilm />
         <p className="mt-3 flex flex-wrap justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-smoke">
           <span>Intro film · {FILM_SECONDS}s · real screens from the running apps</span>
-          <span>Tap a bar to jump scenes</span>
+          <span>🔊 Turn on sound · tap a bar to jump scenes</span>
         </p>
       </section>
 
