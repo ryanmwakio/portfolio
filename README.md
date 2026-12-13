@@ -12,6 +12,14 @@ Dark editorial layout: a near-black canvas, one signal red, a tight grotesk (Int
 
 Sections: hero with project strip → about & capabilities → curated definitions → selected work index (hover previews) → "start a conversation" terminal → process & services → toolbox → contact.
 
+## Flagship: Mova
+
+`/projects/mova` is an immersive case study for **Mova**, an event-ticketing platform (NestJS API, Next.js storefront + organizer console, Flutter app, FastAPI AI service). It has:
+
+- an in-browser **intro film** (`components/mova/MovaFilm.tsx`): 8 timed scenes of kinetic type and real screens, autoplaying in view
+- a **scroll-driven journey** (`components/mova/Journey.tsx`): 8 chapters from discovery to check-in, with pinned browser + phone frames that swap screens as you scroll
+- 45 screenshots captured from the apps running locally (web via headless Chrome, Android via emulator), in `public/projects/mova/`
+
 ## Stack
 
 - Next.js (App Router) + TypeScript

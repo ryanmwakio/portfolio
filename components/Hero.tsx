@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Logo from "./Logo";
 import { projects } from "@/data/projects";
 import { profile, socials } from "@/lib/site";
+import { film } from "@/lib/mova";
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -16,7 +17,11 @@ const fade = (delay = 0) => ({
 
 export default function Hero() {
   const [tip, setTip] = useState(false);
-  const strip = [...projects, ...projects];
+  const items = [
+    { slug: "mova", title: "Mova · flagship", image: film.web.hero, href: "/projects/mova" },
+    ...projects.map((p) => ({ slug: p.slug, title: p.title, image: p.image, href: `/projects/${p.slug}` })),
+  ];
+  const strip = [...items, ...items];
 
   return (
     <section id="top" className="relative overflow-hidden pt-20 sm:pt-6">
@@ -77,10 +82,10 @@ export default function Hero() {
             {strip.map((p, i) => (
               <Link
                 key={`${p.slug}-${i}`}
-                href={`/projects/${p.slug}`}
+                href={p.href}
                 className="group relative h-[150px] w-[230px] shrink-0 overflow-hidden rounded-lg bg-panel sm:h-[190px] sm:w-[290px]"
-                tabIndex={i >= projects.length ? -1 : 0}
-                aria-hidden={i >= projects.length}
+                tabIndex={i >= items.length ? -1 : 0}
+                aria-hidden={i >= items.length}
               >
                 <Image
                   src={p.image}
