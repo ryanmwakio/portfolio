@@ -68,9 +68,6 @@ export default function Flagship() {
               {p}
             </span>
           ))}
-          <span className="rounded-full border border-dashed border-white/15 px-3.5 py-1.5 text-[12px] text-smoke">
-            {mova.status}
-          </span>
         </div>
       </div>
     </section>

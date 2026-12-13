@@ -56,7 +56,7 @@ export function MovaHero() {
             ["Role", mova.role],
             ["Platforms", "Web · Android · iOS · API"],
             ["Status", "In development"],
-            ["Live link", "Coming soon. Running locally."],
+            ["Live link", "Coming soon"],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-smoke">{k}</dt>

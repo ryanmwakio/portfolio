@@ -39,7 +39,7 @@ export default function MovaPage() {
           </span>
         </h2>
         <p className="mt-5 max-w-xl text-[16px] text-ash">
-          Scroll to walk through it. Every frame was captured from Mova running locally: a guest finds
+          Scroll to walk through it. Every frame is a real screen from Mova: a guest finds
           New Year&apos;s Eve at Midnight Wonderland, pays with M-Pesa, gets a QR and is admitted at the Main Gate.
         </p>
         <p aria-hidden className="mt-10 animate-bounce font-mono text-[12px] text-smoke">

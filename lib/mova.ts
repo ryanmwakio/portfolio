@@ -23,7 +23,6 @@ export const mova = {
   tagline: "Event ticketing, everywhere.",
   oneLiner:
     "A full event-ticketing platform: storefront, organizer console, Flutter app and an AI triage service, all on one API. Built end to end.",
-  status: "In active development · runs locally · public launch coming",
   role: "Architecture, backend, web, mobile, DevOps",
   platforms: ["Web storefront", "Organizer console", "Android & iOS", "REST + WebSocket API", "AI service"],
   stats: [
