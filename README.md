@@ -1,6 +1,8 @@
-# ryanmwakio.dev
+# ryanmwakio.vercel.app
 
-Portfolio of **Ryan Mwakio**, a full-stack software developer in Nairobi, Kenya, building web, mobile and API systems end to end.
+Live at **[ryanmwakio.vercel.app](https://ryanmwakio.vercel.app)**
+
+Portfolio of **Ryan Mwakio**, a full-stack software developer building web, mobile and API systems end to end.
 
 > Software *engineered*: from a first commit to a production launch.
 

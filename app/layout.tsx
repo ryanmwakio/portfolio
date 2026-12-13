@@ -23,9 +23,10 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ryanmwakio.vercel.app"),
   title: "Ryan Mwakio — Software Developer",
   description:
-    "Ryan Mwakio is a full-stack software developer in Nairobi, Kenya, building web, mobile and API systems end to end with TypeScript, Next.js, Vue, Laravel, NestJS and the cloud.",
+    "Ryan Mwakio is a full-stack software developer building web, mobile and API systems end to end with TypeScript, Next.js, Vue, Laravel, NestJS and the cloud.",
   keywords: [
     "Ryan Mwakio",
     "software developer",
@@ -33,12 +34,12 @@ export const metadata: Metadata = {
     "Next.js",
     "Laravel",
     "NestJS",
-    "Nairobi",
   ],
   openGraph: {
     title: "Ryan Mwakio — Software Developer",
-    description: "Software, engineered end to end. Web, mobile & APIs from Nairobi, Kenya.",
+    description: "Software, engineered: web, mobile & APIs, end to end.",
     type: "website",
+    url: "https://ryanmwakio.vercel.app",
   },
 };
 

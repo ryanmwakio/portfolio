@@ -23,7 +23,7 @@ export default function Hero() {
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
         {/* Top row: wordmark, secondary links, intro chip */}
         <div className="relative z-10 grid grid-cols-12 items-start gap-6 pt-6 sm:pt-16">
-          <motion.div {...fade(0.05)} className="col-span-12 lg:col-span-7">
+          <motion.div {...fade(0.05)} className="col-span-12 lg:col-span-9">
             <h1 className="sr-only">
               {profile.name}, {profile.role}
             </h1>
@@ -31,7 +31,7 @@ export default function Hero() {
           </motion.div>
           <motion.div
             {...fade(0.2)}
-            className="col-span-6 hidden pt-4 text-[13px] text-ash lg:col-span-2 lg:block"
+            className="hidden"
           >
             <a href={socials[0].href} className="hover:text-paper">
               GitHub
@@ -43,7 +43,7 @@ export default function Hero() {
           </motion.div>
           <motion.div
             {...fade(0.3)}
-            className="relative z-30 col-span-12 flex items-start gap-3 lg:col-span-3 lg:mt-28"
+            className="relative z-30 col-span-12 flex items-start gap-3 lg:col-span-3 lg:mt-24"
           >
             <span
               aria-hidden
@@ -52,7 +52,7 @@ export default function Hero() {
               RM
             </span>
             <p className="max-w-[16rem] text-[14px] font-medium leading-snug text-paper">
-              {profile.title} in {profile.location}. Shipping {profile.tagline}.
+              {profile.title}. Shipping {profile.tagline}.
             </p>
           </motion.div>
         </div>

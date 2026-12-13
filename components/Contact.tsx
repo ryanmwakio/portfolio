@@ -69,7 +69,7 @@ export default function Contact() {
 
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 px-2 text-[12px] text-smoke">
         <span>© {new Date().getFullYear()} {profile.name}. Built with Next.js & TypeScript.</span>
-        <span>{profile.location}</span>
+        <a href={profile.url} className="hover:text-paper">ryanmwakio.vercel.app</a>
         <a href="#top" className="hover:text-paper">Back to top ↑</a>
       </footer>
     </section>
@@ -110,7 +110,7 @@ function InstantCamera() {
           </span>
         </div>
         <p className="mt-2 text-center text-[11px] font-semibold text-ink">Still shipping. Somehow.</p>
-        <p className="text-center font-mono text-[8px] text-ink/50">Nairobi · since day one</p>
+        <p className="text-center font-mono text-[8px] text-ink/50">shipping since day one</p>
       </motion.div>
     </div>
   );

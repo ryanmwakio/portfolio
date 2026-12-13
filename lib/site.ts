@@ -3,8 +3,8 @@ export const profile = {
   handle: "ryanmwakio",
   role: "Software Developer",
   title: "Full-stack software engineer",
-  location: "Nairobi, Kenya",
   email: "ryanmwakio6@gmail.com",
+  url: "https://ryanmwakio.vercel.app",
   tagline: "web, mobile & API systems, end to end",
   definition:
     "A full-stack software developer who turns messy business problems into clean, fast and dependable products. I own the whole path: the data model, the API contract, the interface and the pipeline that ships it.",
