@@ -63,7 +63,7 @@ export default function Work() {
                 <div className="relative h-[170px] w-[272px] overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/10">
                   <Image src={film.web.hero} alt="" fill sizes="272px" className="object-cover object-top" />
                 </div>
-                <div className="absolute -right-10 top-6 h-[210px] w-[95px] overflow-hidden rounded-[1.1rem] shadow-2xl ring-2 ring-[#222]">
+                <div className="absolute -right-10 top-6 h-[210px] w-[95px] overflow-hidden rounded-[12px] shadow-2xl ring-2 ring-[#222]">
                   <Image src={film.mobile.youreIn} alt="" fill sizes="95px" className="object-cover object-top" />
                 </div>
               </motion.div>

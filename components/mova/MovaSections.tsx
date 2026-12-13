@@ -250,7 +250,7 @@ export function ScreenWall() {
         {rows.map((row, r) => (
           <div key={r} className="flex w-max gap-5" style={{ animation: `marquee ${70 + r * 12}s linear infinite`, animationDirection: r ? "reverse" : "normal" }}>
             {[...row, ...row].map((src, i) => (
-              <div key={`${src}-${i}`} className="relative h-[380px] w-[171px] shrink-0 overflow-hidden rounded-[1.6rem] ring-1 ring-white/10 sm:h-[460px] sm:w-[207px]">
+              <div key={`${src}-${i}`} className="relative h-[380px] w-[171px] shrink-0 overflow-hidden rounded-[22px] ring-1 ring-white/10 sm:h-[460px] sm:rounded-[26px] sm:w-[207px]">
                 <Image src={src} alt="" fill sizes="207px" className="object-cover object-top" />
               </div>
             ))}

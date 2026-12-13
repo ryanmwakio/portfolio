@@ -433,10 +433,23 @@ export default function MovaFilm({ className = "" }: { className?: string }) {
     if (userPaused) setUserPaused(false);
   };
 
+  const controls = (compact: boolean) => (
+    <FilmControls
+      compact={compact}
+      label={`${String(idx + 1).padStart(2, "0")} · ${scene.label}`}
+      sound={sound}
+      playing={playing}
+      onSound={toggleSound}
+      onReplay={() => jump(0)}
+      onPlay={() => setUserPaused((p) => !p)}
+    />
+  );
+
   return (
+    <div className={`mx-auto w-full max-w-[calc((100svh-120px)*16/9)] ${className}`}>
     <div
       ref={ref}
-      className={`group relative mx-auto aspect-video w-full max-w-[calc((100svh-120px)*16/9)] overflow-hidden rounded-[22px] bg-[#070707] [container-type:inline-size] ring-1 ring-white/8 ${className}`}
+      className="group relative aspect-video w-full overflow-hidden rounded-[14px] bg-[#070707] [container-type:inline-size] ring-1 ring-white/8 sm:rounded-[22px]"
       role="region"
       aria-label={`Mova intro film, ${FILM_SECONDS} seconds. Scene ${idx + 1} of ${scenes.length}: ${scene.label}`}
     >
@@ -477,49 +490,18 @@ export default function MovaFilm({ className = "" }: { className?: string }) {
         ))}
       </div>
 
-      {/* controls */}
-      <div className="absolute bottom-[1.8cqw] left-[2.2cqw] right-[2.2cqw] z-20 flex items-center justify-between">
-        <span className="font-mono text-[max(10px,0.9cqw)] uppercase tracking-[0.25em] text-white/50">
-          {String(idx + 1).padStart(2, "0")} · {scene.label}
-        </span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-pressed={sound}
-            aria-label={sound ? "Mute sound effects" : "Turn on sound effects"}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium backdrop-blur transition-colors ${
-              sound ? "bg-white text-black" : "bg-white/10 text-white/80 hover:bg-white/20"
-            }`}
-          >
-            <SoundIcon on={sound} />
-            {sound ? "Sound on" : "Sound"}
-          </button>
-          <button
-            type="button"
-            onClick={() => jump(0)}
-            className="rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white/80 backdrop-blur hover:bg-white/20"
-          >
-            ↺ Replay
-          </button>
-          <button
-            type="button"
-            onClick={() => setUserPaused((p) => !p)}
-            className="rounded-full px-4 py-1.5 text-[12px] font-semibold text-white"
-            style={{ background: MOVA_CORAL }}
-            aria-pressed={!playing}
-          >
-            {playing ? "❚❚ Pause" : "▶ Play"}
-          </button>
-        </div>
-      </div>
+      {/* controls: overlaid on larger screens */}
+      <div className="absolute bottom-[1.8cqw] left-[2.2cqw] right-[2.2cqw] z-20 hidden sm:block">{controls(false)}</div>
+    </div>
+    {/* controls: a bar under the film on small screens, so nothing covers the picture */}
+    <div className="mt-2 sm:hidden">{controls(true)}</div>
     </div>
   );
 }
 
 function SoundIcon({ on }: { on: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-4 sm:size-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none" />
       {on ? (
         <>
@@ -530,5 +512,60 @@ function SoundIcon({ on }: { on: boolean }) {
         <path d="m16 9 5 6M21 9l-5 6" />
       )}
     </svg>
+  );
+}
+
+function FilmControls({
+  compact,
+  label,
+  sound,
+  playing,
+  onSound,
+  onReplay,
+  onPlay,
+}: {
+  compact: boolean;
+  label: string;
+  sound: boolean;
+  playing: boolean;
+  onSound: () => void;
+  onReplay: () => void;
+  onPlay: () => void;
+}) {
+  const base = "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium backdrop-blur transition-colors";
+  const size = compact ? "size-10" : "h-8 px-3 text-[12px]";
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 sm:text-[max(10px,0.9cqw)] sm:tracking-[0.25em]">
+        {label}
+      </span>
+      <div className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={onSound}
+          aria-pressed={sound}
+          aria-label={sound ? "Mute sound effects" : "Turn on sound effects"}
+          className={`${base} ${size} ${sound ? "bg-white text-black" : "bg-white/10 text-white/85 hover:bg-white/20"}`}
+        >
+          <SoundIcon on={sound} />
+          {!compact && (sound ? "Sound on" : "Sound")}
+        </button>
+        <button type="button" onClick={onReplay} aria-label="Replay film" className={`${base} ${size} bg-white/10 text-white/85 hover:bg-white/20`}>
+          <span aria-hidden className="text-[15px] leading-none">↺</span>
+          {!compact && "Replay"}
+        </button>
+        <button
+          type="button"
+          onClick={onPlay}
+          aria-pressed={!playing}
+          aria-label={playing ? "Pause film" : "Play film"}
+          className={`${base} ${compact ? "size-10" : "h-8 px-4 text-[12px]"} font-semibold text-white`}
+          style={{ background: MOVA_CORAL }}
+        >
+          <span aria-hidden className="text-[11px] leading-none">{playing ? "❚❚" : "▶"}</span>
+          {!compact && (playing ? "Pause" : "Play")}
+        </button>
+      </div>
+    </div>
   );
 }

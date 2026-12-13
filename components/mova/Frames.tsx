@@ -20,13 +20,13 @@ export function BrowserFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-[14px] bg-[#141414] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.07)] ${className}`}
+      className={`overflow-hidden rounded-[8px] bg-[#141414] sm:rounded-[14px] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.07)] ${className}`}
     >
-      <div className="flex items-center gap-2 border-b border-white/5 bg-[#1a1a1a] px-3 py-2">
-        <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-        <span className="size-2.5 rounded-full bg-[#febc2e]" />
-        <span className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="mx-auto rounded-md bg-black/40 px-10 py-0.5 font-mono text-[10px] text-white/40">
+      <div className="flex items-center gap-1.5 border-b border-white/5 bg-[#1a1a1a] px-2.5 py-1.5 sm:gap-2 sm:px-3 sm:py-2">
+        <span className="size-2 rounded-full bg-[#ff5f57] sm:size-2.5" />
+        <span className="size-2 rounded-full bg-[#febc2e] sm:size-2.5" />
+        <span className="size-2 rounded-full bg-[#28c840] sm:size-2.5" />
+        <span className="mx-auto rounded-md bg-black/40 px-4 py-0.5 font-mono text-[9px] text-white/40 sm:px-10 sm:text-[10px]">
           {url}
         </span>
       </div>
@@ -48,7 +48,7 @@ export function BrowserFrame({
   );
 }
 
-/** Phone with rounded bezel; slides screens vertically when `src` changes. */
+/** Phone with a bezel whose corners scale with its width (~13%), so it keeps a real phone's shape at any size. */
 export function PhoneFrame({
   src,
   alt,
@@ -61,23 +61,23 @@ export function PhoneFrame({
   className?: string;
 }) {
   return (
-    <div
-      className={`relative rounded-[2.6rem] bg-gradient-to-b from-[#3a3a3a] to-[#161616] p-[7px] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.15)] ${className}`}
-    >
-      <div className="relative aspect-[720/1603] overflow-hidden rounded-[2.15rem] bg-black">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={src}
-            initial={{ y: "18%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "-10%", opacity: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0"
-          >
-            <Image src={src} alt={alt} fill sizes="320px" className="object-cover object-top" priority={priority} />
-          </motion.div>
-        </AnimatePresence>
-        <span className="absolute left-1/2 top-2 h-[3.2%] w-[26%] -translate-x-1/2 rounded-full bg-black" />
+    <div className={`[container-type:inline-size] ${className}`}>
+      <div className="relative rounded-[14cqw] bg-gradient-to-b from-[#3a3a3a] to-[#161616] p-[2.4cqw] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.15)]">
+        <div className="relative aspect-[720/1603] overflow-hidden rounded-[11.8cqw] bg-black">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={src}
+              initial={{ y: "18%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "-10%", opacity: 0 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0"
+            >
+              <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 320px, 40vw" className="object-cover object-top" priority={priority} />
+            </motion.div>
+          </AnimatePresence>
+          <span className="absolute left-1/2 top-[1.6%] h-[3.2%] w-[26%] -translate-x-1/2 rounded-full bg-black" />
+        </div>
       </div>
     </div>
   );

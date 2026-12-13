@@ -101,7 +101,7 @@ function ChapterBlock({ c, index, onActive }: { c: Chapter; index: number; onAct
             {/* step list */}
             <ol className="mt-6 hidden space-y-2 lg:block">
               {Array.from({ length: steps }).map((_, k) => {
-                const label = (c.web[Math.min(c.web.length - 1, Math.floor((k / steps) * c.web.length))] ?? c.mobile[k])?.caption;
+                const label = (c.web.length >= c.mobile.length ? c.web[k] : c.mobile[k])?.caption;
                 return (
                   <li key={k} className="flex items-center gap-3 text-[13px]">
                     <span className="relative block h-[2px] w-10 overflow-hidden rounded-full bg-white/10">
@@ -121,11 +121,11 @@ function ChapterBlock({ c, index, onActive }: { c: Chapter; index: number; onAct
 
           {/* devices */}
           <motion.div style={{ y: deviceY, opacity: deviceO }} className="relative col-span-12 lg:col-span-8">
-            <div className={c.mobile.length ? "pr-[22%] sm:pr-[18%]" : ""}>
+            <div className={c.mobile.length ? "pr-[26%] sm:pr-[18%]" : ""}>
               <BrowserFrame src={web.src} alt={`Mova web: ${web.caption}`} priority={index === 0} />
             </div>
             {mob && (
-              <motion.div style={{ rotate: phoneRot }} className="absolute -bottom-6 right-0 w-[30%] sm:w-[24%] lg:-bottom-10">
+              <motion.div style={{ rotate: phoneRot }} className="absolute -bottom-6 right-0 w-[36%] sm:w-[24%] lg:-bottom-10">
                 <PhoneFrame src={mob.src} alt={`Mova app: ${mob.caption}`} />
               </motion.div>
             )}
@@ -150,9 +150,9 @@ function ChapterBlock({ c, index, onActive }: { c: Chapter; index: number; onAct
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-[12px] text-paper/80 lg:mt-6"
+                className="mt-4 inline-flex max-w-[60%] items-center gap-2 rounded-2xl bg-white/[0.06] px-3 py-1.5 text-[12px] leading-snug text-paper/80 sm:max-w-none sm:rounded-full lg:mt-6"
               >
-                <span className="size-1.5 rounded-full" style={{ background: MOVA_CORAL }} />
+                <span className="size-1.5 shrink-0 rounded-full" style={{ background: MOVA_CORAL }} />
                 {web.caption}
               </motion.p>
             </AnimatePresence>
