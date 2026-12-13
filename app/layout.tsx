@@ -1,34 +1,59 @@
-import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  display: "swap",
+  variable: "--font-inter-tight",
+  weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  display: "swap",
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["italic", "normal"],
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Ryan Mwakio - Full Stack Developer",
-  description: "Portfolio of Ryan Mwakio - Expert in C#, .Net, Laravel, Vue, Nuxt, React, Next.js, Node.js, Nest.js, GraphQL, Docker, Kubernetes, GCP, and more",
+  title: "Ryan Mwakio — Software Developer",
+  description:
+    "Ryan Mwakio is a full-stack software developer in Nairobi, Kenya, building web, mobile and API systems end to end with TypeScript, Next.js, Vue, Laravel, NestJS and the cloud.",
+  keywords: [
+    "Ryan Mwakio",
+    "software developer",
+    "full-stack engineer",
+    "Next.js",
+    "Laravel",
+    "NestJS",
+    "Nairobi",
+  ],
+  openGraph: {
+    title: "Ryan Mwakio — Software Developer",
+    description: "Software, engineered end to end. Web, mobile & APIs from Nairobi, Kenya.",
+    type: "website",
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0c0c0c",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${playfair.variable} ${inter.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrains.variable}`}
+    >
+      <body className="min-h-screen">
+        <Nav />
         {children}
       </body>
     </html>

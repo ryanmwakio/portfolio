@@ -1,79 +1,40 @@
-# Ryan Mwakio - Portfolio Website
+# ryanmwakio.dev
 
-A modern, minimalist portfolio website showcasing the work and skills of Ryan Mwakio, a full-stack developer specializing in Laravel, Vue, Nuxt, React, Next.js, Node.js, Nest.js, GraphQL, Docker, Kubernetes, GCP, and more.
+Portfolio of **Ryan Mwakio**, a full-stack software developer in Nairobi, Kenya, building web, mobile and API systems end to end.
 
-## Features
+> Software *engineered*: from a first commit to a production launch.
 
-- 🎨 **Modern Minimalist Design** - Clean, premium aesthetic with glass morphism effects
-- ✨ **Animated Background** - Three.js particle system for an immersive experience
-- 📱 **Fully Responsive** - Optimized for all devices from mobile to desktop
-- 🎭 **Smooth Animations** - Framer Motion animations throughout
-- 🔍 **One-Page Layout** - All content accessible in a single scrollable page
-- 🎯 **Performance Optimized** - Built with Next.js 16 and optimized for speed
+## Design
 
-## Tech Stack
+Dark editorial layout: a near-black canvas, one signal red, a tight grotesk (Inter Tight) paired with red italic serif accents (Instrument Serif), pixel-checker backdrops and playful CSS-built objects (a retro terminal, a pocket device, an instant camera). No images are needed for the illustrations; they're all CSS and SVG.
 
-- **Framework**: Next.js 16 (App Router)
-- **Styling**: Tailwind CSS
-- **3D Graphics**: Three.js with React Three Fiber
-- **Animations**: Framer Motion
-- **UI Components**: Shadcn UI
-- **Icons**: Lucide React
-- **TypeScript**: Full type safety
+Sections: hero with project strip → about & capabilities → curated definitions → selected work index (hover previews) → "start a conversation" terminal → process & services → toolbox → contact.
 
-## Getting Started
+## Stack
 
-First, install the dependencies:
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- `next/font` (Inter Tight, Instrument Serif, JetBrains Mono)
+
+## Develop
 
 ```bash
 npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Then, run the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Build for Production
-
-```bash
-npm run build
-npm start
-```
-
-## Project Structure
+## Structure
 
 ```
-├── app/
-│   ├── layout.tsx      # Root layout with metadata
-│   ├── page.tsx        # Main portfolio page
-│   └── globals.css    # Global styles with glass morphism utilities
-├── components/
-│   ├── Navigation.tsx      # Fixed navigation bar
-│   ├── Hero.tsx            # Hero section with introduction
-│   ├── Skills.tsx          # Skills and expertise showcase
-│   ├── Projects.tsx        # Featured projects section
-│   ├── Contact.tsx         # Contact and social links
-│   └── ThreeBackground.tsx # Animated 3D particle background
-└── lib/
-    └── utils.ts       # Utility functions
+app/                 # layout, home page, /projects/[slug] case studies
+components/          # Hero, About, Work, Conversation, Process, Stack, Contact, Illustrations
+data/projects.ts     # project case-study content
+lib/site.ts          # profile, definitions, services, stack, socials
+public/images/       # project screenshots
 ```
 
-## Customization
+Content lives in `lib/site.ts` and `data/projects.ts`; edit those to update the site.
 
-To customize the portfolio:
-
-1. Update personal information in the component files
-2. Modify skills in `components/Skills.tsx`
-3. Add/update projects in `components/Projects.tsx`
-4. Update social links in `components/Contact.tsx`
-5. Adjust colors and styling in `app/globals.css`
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The previous version of this portfolio is preserved on the `legacy-v1` branch.

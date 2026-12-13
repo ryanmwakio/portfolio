@@ -1,18 +1,20 @@
-import Navigation from '@/components/Navigation';
-import Hero from '@/components/Hero';
-import Skills from '@/components/Skills';
-import Projects from '@/components/Projects';
-import Contact from '@/components/Contact';
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Work from "@/components/Work";
+import Conversation from "@/components/Conversation";
+import Process from "@/components/Process";
+import Stack from "@/components/Stack";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-background overflow-x-hidden subtle-pattern">
-      <Navigation />
-      <div id="home">
-        <Hero />
-      </div>
-      <Skills />
-      <Projects />
+    <main>
+      <Hero />
+      <About />
+      <Work />
+      <Conversation />
+      <Process />
+      <Stack />
       <Contact />
     </main>
   );
