@@ -24,7 +24,7 @@ export const mova = {
   oneLiner:
     "A full event-ticketing platform: storefront, organizer console, Flutter app and an AI triage service, all on one API. Built end to end.",
   role: "Architecture, backend, web, mobile, DevOps",
-  platforms: ["Web storefront", "Organizer console", "Android & iOS", "REST + WebSocket API", "AI service"],
+  platforms: ["Web storefront", "3D stadium seat maps", "Organizer console", "Android & iOS", "REST + WebSocket API", "AI service"],
   stats: [
     { value: 40, suffix: "", label: "backend modules" },
     { value: 40, suffix: "", label: "web feature areas" },
@@ -43,6 +43,7 @@ export const mova = {
     "TanStack Query",
     "Zod",
     "Tailwind v4",
+    "Three.js",
     "Flutter",
     "Riverpod",
     "go_router",
@@ -105,7 +106,7 @@ export const chapters: Chapter[] = [
     title: "Pick",
     accent: "your tickets",
     copy: "Every event page carries the essentials: time, venue, map, gallery and live ticket tiers that know when sales open and close.",
-    detail: "Ticket tiers · sales windows · reservations that hold stock while you decide",
+    detail: "Ticket tiers · sales windows · reservations · 3D stadium seat maps (see Stadium mode)",
     web: [
       { src: w("event"), caption: "Midnight Wonderland, live tiers on the right" },
       { src: w("tickets"), caption: "Regular Ticket selected: KES 9,000" },
@@ -218,7 +219,7 @@ export const chapters: Chapter[] = [
 ];
 
 export const film = {
-  web: { hero: w("home"), event: w("event"), qr: w("ticket-qr"), admitted: w("admitted"), attendance: w("attendance"), waiting: w("pay-waiting") },
+  web: { seatView: w("stadium-seat-view"), bowl: w("stadium-overview"), hero: w("home"), event: w("event"), qr: w("ticket-qr"), admitted: w("admitted"), attendance: w("attendance"), waiting: w("pay-waiting") },
   mobile: {
     discover: m("discover"),
     cities: m("cities"),
@@ -228,6 +229,7 @@ export const film = {
     waiting: m("pay-waiting"),
     youreIn: m("youre-in"),
     myTickets: m("my-tickets"),
+    bestSeat: m("stadium-best-seat"),
   },
 };
 
@@ -235,3 +237,57 @@ export const allMobile = [
   "discover", "cities", "categories", "trending", "event", "quantity", "tickets", "sign-in", "login", "details",
   "details-filled", "pay", "pay-card", "pay-mpesa-filled", "pay-waiting", "paid", "youre-in", "my-tickets", "ticket", "orders", "account", "ticket-qr",
 ].map(m);
+
+/** 3D stadium seat selection: a Three.js / React Three Fiber bowl, shared by web and (via WebView) the Flutter app. */
+export const stadium = {
+  steps: [
+    {
+      cam: "CAM 01",
+      title: "The whole bowl",
+      copy: "A 35,000-seat demo arena rendered in real time: tiers, sections, pitch markings and the floodlit night around it.",
+      web: w("stadium-overview"),
+      mobile: m("stadium-picker"),
+    },
+    {
+      cam: "CAM 02",
+      title: "Orbit & tilt",
+      copy: "Drag to rotate, scroll or pinch to zoom, arrow keys to tilt. The same scene answers mouse, keyboard and touch.",
+      web: w("stadium-orbit"),
+      mobile: m("stadium-rotate"),
+    },
+    {
+      cam: "CAM 03",
+      title: "Best available",
+      copy: "One tap asks the API for the best open seat in your tier, then flies the camera into the stand to show it in red.",
+      web: w("stadium-best-seat"),
+      mobile: m("stadium-best-seat"),
+    },
+    {
+      cam: "CAM 04",
+      title: "View from your seat",
+      copy: "Drop into Section 201, Row 3, Seat 15 and see the pitch exactly as you will on match day, before you pay.",
+      web: w("stadium-seat-view"),
+      mobile: m("stadium-seat-view"),
+    },
+    {
+      cam: "CAM 05",
+      title: "Held, then yours",
+      copy: "Your seat is held while you check out and released automatically if you walk away. No double-selling, ever.",
+      web: w("stadium-selected"),
+      mobile: m("stadium-selected"),
+    },
+  ],
+  features: [
+    ["Three.js · React Three Fiber · drei", "Thousands of instanced seats at a steady frame rate"],
+    ["Venue-layout API", "Layout → zone → row → seat, with live availability"],
+    ["Seat holds", "Short-lived holds plus a sweep that releases abandoned seats"],
+    ["One scene, two apps", "The Flutter app embeds the same picker through a WebView"],
+  ],
+  after: [
+    { src: w("stadium-checkout"), caption: "VIP seat in the cart: KES 5,000" },
+    { src: w("stadium-pay"), caption: "M-Pesa, same checkout as every event" },
+    { src: w("stadium-ticket-qr"), caption: "A seated VIP ticket with its own QR" },
+  ],
+  event: w("stadium-event"),
+  credit: "Event cover photo on the Derby Day page: \"Inside the Kasarani Stadium\" by Endesia94, CC BY-SA 4.0, via Wikimedia Commons.",
+};

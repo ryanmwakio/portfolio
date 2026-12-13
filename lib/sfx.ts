@@ -153,6 +153,12 @@ export const cues: Record<string, [number, () => void][]> = {
     ...Array.from({ length: 18 }, (_, i) => [850 + i * 75, () => sfx.count(i / 17)] as [number, () => void]),
     [2250, sfx.ding],
   ],
+  seat: [
+    [0, sfx.riser],
+    [600, sfx.pop],
+    [1000, sfx.whoosh],
+    [1450, sfx.beep],
+  ],
   pay: [
     [0, sfx.whoosh],
     [1500, sfx.pop],

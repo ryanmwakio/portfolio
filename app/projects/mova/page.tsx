@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MovaFilm, { FILM_SECONDS } from "@/components/mova/MovaFilm";
 import Journey from "@/components/mova/Journey";
+import Stadium from "@/components/mova/Stadium";
 import { MovaHero, ScreenWall, Surfaces, UnderTheHood } from "@/components/mova/MovaSections";
 import { MOVA_CORAL } from "@/lib/mova";
 import { projects } from "@/data/projects";
@@ -48,6 +49,8 @@ export default function MovaPage() {
       </div>
 
       <Journey />
+
+      <Stadium />
 
       <UnderTheHood />
       <ScreenWall />

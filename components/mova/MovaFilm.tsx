@@ -217,6 +217,40 @@ const scenes: Scene[] = [
     ),
   },
   {
+    id: "seat",
+    ms: 4600,
+    label: "3D seats",
+    render: () => (
+      <div className="absolute inset-0">
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1.35, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.4, ease: E }}
+        >
+          <Image src={film.web.bowl} alt="" fill sizes="1200px" className="object-cover object-[30%_40%] opacity-45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070707] via-[#070707]/70 to-transparent" />
+        </motion.div>
+        <div className="absolute left-[6cqw] top-[11cqw] w-[38cqw]">
+          <Kicker>Stadium mode</Kicker>
+          <h3 className="display mt-[1.2cqw] text-[4.8cqw] text-white">
+            <Words>Pick your exact seat.</Words>
+          </h3>
+          <p className="mt-[0.4cqw] text-[4.8cqw] leading-[0.95]">
+            <span className="accent" style={{ color: MOVA_CORAL }}>
+              <Words delay={0.35}>In 3D.</Words>
+            </span>
+          </p>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="mt-[2cqw] font-mono text-[1.15cqw] uppercase tracking-[0.2em] text-white/60">
+            Section 201 · Row 3 · Seat 15
+          </motion.p>
+        </div>
+        <Browser src={film.web.seatView} className="right-[14cqw] top-[20cqw] w-[38cqw]" delay={0.9} />
+        <Phone src={film.mobile.bestSeat} className="right-[4cqw] top-[8cqw] w-[15cqw]" delay={0.5} rotate={5} />
+      </div>
+    ),
+  },
+  {
     id: "pay",
     ms: 4600,
     label: "Pay",
