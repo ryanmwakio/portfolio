@@ -23,17 +23,17 @@ export default function Work() {
       </div>
 
       <ul onMouseLeave={() => setActive(null)} className="relative">
-        {/* flagship row */}
+        {/* Mova row */}
         <li onMouseEnter={() => setActive(-1)} className="relative border-t border-line">
           <Link href="/projects/mova" className="grid grid-cols-12 items-center gap-4 py-7 outline-none focus-visible:bg-white/5 sm:py-9" onFocus={() => setActive(-1)}>
             <span className="col-span-2 font-mono text-[13px] sm:col-span-1" style={{ color: MOVA_CORAL }}>
-              008 / ★
+              008
             </span>
             <h3 className="col-span-10 text-[clamp(2rem,5vw,4.4rem)] leading-none sm:col-span-7">
               <span className={`transition-all duration-500 ${active === -1 ? "accent pr-1" : "display"}`} style={active === -1 ? { color: MOVA_CORAL } : undefined}>
                 Mova
               </span>{" "}
-              <span className="display text-smoke">flagship</span>
+              <span className="display text-smoke">ticketing</span>
             </h3>
             <div className="col-span-12 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] sm:col-span-3 sm:justify-end" style={{ color: MOVA_CORAL }}>
               <span>NestJS</span>

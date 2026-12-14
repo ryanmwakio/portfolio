@@ -133,7 +133,7 @@ const scenes: Scene[] = [
             <Words delay={0.7}>{mova.tagline}</Words>
           </p>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6 }} className="mt-[1.2cqw] font-mono text-[0.95cqw] uppercase tracking-[0.35em] text-white/40">
-            A flagship build by Ryan Mwakio
+            Designed &amp; built by Ryan Mwakio
           </motion.p>
         </div>
       </div>

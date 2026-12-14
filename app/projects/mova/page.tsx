@@ -10,7 +10,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Mova: Event ticketing, everywhere | Ryan Mwakio",
   description:
-    "Flagship project: a full event-ticketing platform (storefront, organizer console, Flutter app, AI triage) built end to end by Ryan Mwakio with NestJS, Next.js and Flutter.",
+    "A full event-ticketing platform (storefront, organizer console, Flutter app, AI triage) built end to end by Ryan Mwakio with NestJS, Next.js and Flutter.",
   openGraph: { images: ["/projects/mova/web/home.webp"] },
 };
 

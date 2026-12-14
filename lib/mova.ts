@@ -1,4 +1,4 @@
-/** Mova: the flagship. Screens captured from the real apps running locally (web, Android, console). */
+/** Mova. Screens captured from the real apps running locally (web, Android, console). */
 
 export const MOVA_CORAL = "#ff3b5c";
 

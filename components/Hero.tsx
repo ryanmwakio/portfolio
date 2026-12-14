@@ -18,7 +18,7 @@ const fade = (delay = 0) => ({
 export default function Hero() {
   const [tip, setTip] = useState(false);
   const items = [
-    { slug: "mova", title: "Mova · flagship", image: film.web.hero, href: "/projects/mova" },
+    { slug: "mova", title: "Mova · ticketing", image: film.web.hero, href: "/projects/mova" },
     ...projects.map((p) => ({ slug: p.slug, title: p.title, image: p.image, href: `/projects/${p.slug}` })),
   ];
   const strip = [...items, ...items];
