@@ -1,13 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "./Logo";
-import { projects } from "@/data/projects";
+import ProjectReel from "./ProjectReel";
 import { profile, socials } from "@/lib/site";
-import { film } from "@/lib/mova";
 
 const fade = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -17,12 +14,6 @@ const fade = (delay = 0) => ({
 
 export default function Hero() {
   const [tip, setTip] = useState(false);
-  const items = [
-    { slug: "mova", title: "Mova · ticketing", image: film.web.hero, href: "/projects/mova" },
-    ...projects.map((p) => ({ slug: p.slug, title: p.title, image: p.image, href: `/projects/${p.slug}` })),
-  ];
-  const strip = [...items, ...items];
-
   return (
     <section id="top" className="relative overflow-hidden pt-20 sm:pt-6">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
@@ -75,45 +66,13 @@ export default function Hero() {
         <div className="morph absolute inset-[18%] bg-ink/90 blur-[2px]" style={{ animationDelay: "-5s" }} />
       </motion.div>
 
-      {/* Project strip with curved cut */}
-      <motion.div {...fade(0.45)} className="relative mt-10 sm:mt-14">
-        <div className="relative overflow-hidden">
-          <div className="marquee flex w-max gap-3">
-            {strip.map((p, i) => (
-              <Link
-                key={`${p.slug}-${i}`}
-                href={p.href}
-                className="group relative h-[150px] w-[230px] shrink-0 overflow-hidden rounded-lg bg-panel sm:h-[190px] sm:w-[290px]"
-                tabIndex={i >= items.length ? -1 : 0}
-                aria-hidden={i >= items.length}
-              >
-                <Image
-                  src={p.image}
-                  alt={`${p.title} screenshot`}
-                  fill
-                  sizes="290px"
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-                  {p.title}
-                </span>
-              </Link>
-            ))}
-          </div>
-          {/* curved mask on the lower left, like a poured shape */}
-          <svg
-            aria-hidden
-            viewBox="0 0 400 200"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-[70%] w-[40%] text-ink"
-          >
-            <path d="M0 200 L0 120 C 60 200, 140 140, 400 200 Z" fill="currentColor" />
-          </svg>
-        </div>
+      {/* Project reel */}
+      <motion.div {...fade(0.45)} className="relative mt-2">
+        <ProjectReel />
       </motion.div>
 
       {/* Statement */}
-      <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-14 sm:px-6 sm:pb-10 sm:pt-20">
+      <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
         <motion.h2
           {...fade(0.6)}
           className="display max-w-[15ch] text-[clamp(2.6rem,6.6vw,6.2rem)] text-paper"

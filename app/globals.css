@@ -99,8 +99,18 @@ body {
   animation: marquee 38s linear infinite;
 }
 
-.marquee:hover {
+.marquee:hover,
+.marquee:focus-within {
   animation-play-state: paused;
+}
+
+/* Project reel: hovering one card dims the others */
+.reel-card {
+  transition: opacity 0.3s, border-color 0.3s;
+}
+
+.reel:has(.reel-card:hover, .reel-card:focus-visible) .reel-card:not(:hover, :focus-visible) {
+  opacity: 0.4;
 }
 
 @keyframes blink {
@@ -124,6 +134,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee, .morph, .caret {
     animation: none;
+  }
+  .reel-row {
+    overflow-x: auto;
   }
   html {
     scroll-behavior: auto;
