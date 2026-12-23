@@ -54,25 +54,13 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Chrome blob */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.4, delay: 0.2 }}
-        className="pointer-events-none absolute -right-20 top-[300px] z-20 hidden h-[380px] w-[240px] md:block lg:right-[1%]"
-      >
-        <div className="morph chrome h-full w-full opacity-95 shadow-[0_40px_120px_rgba(229,25,31,0.25)]" />
-        <div className="morph absolute inset-[18%] bg-ink/90 blur-[2px]" style={{ animationDelay: "-5s" }} />
-      </motion.div>
-
       {/* Project reel */}
-      <motion.div {...fade(0.45)} className="relative mt-2">
+      <motion.div {...fade(0.45)} className="relative mt-14 sm:mt-24">
         <ProjectReel />
       </motion.div>
 
       {/* Statement */}
-      <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
+      <div className="mx-auto max-w-[1400px] px-4 pb-8 pt-16 sm:px-6 sm:pb-10 sm:pt-24">
         <motion.h2
           {...fade(0.6)}
           className="display max-w-[15ch] text-[clamp(2.6rem,6.6vw,6.2rem)] text-paper"
